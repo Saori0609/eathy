@@ -1,0 +1,113 @@
+/*Configuracion general*/
+*{
+    margin: 0;
+    padding: 0;
+    --verde-oscuro: #28583A;
+    --verde-principal: #4C8564;
+    --verde-claro: #BFDBC5;
+    --crema: #e3e1e1;
+    --blanco:#F2F2F2;
+    --texto-alt:#5A6660;
+    --texto: #3F4742;
+    --gris: #68776a;
+    --verde-gris:#B1C4BA;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient( #e3e1e1, #BFDBC5);
+    background-attachment: fixed;
+}
+
+/*Encabezado*/
+header {
+    background-color:var(--blanco);
+    color:var(--verde-principal);
+    padding: 30px;
+    font-size: 20px;
+    text-align: right;
+    position: relative;
+    z-index: 999;
+
+}
+
+/*Menu lateral*/
+.menu {
+    width: 220px;
+    height: 100vh;
+    background-color:#f2f2f2a4;
+    position: fixed;
+    padding: 20px;
+    top: 0;
+    left: 0;
+    border-radius:10px;
+    
+}
+
+.menu h2 {
+    color:var(--texto-alt);
+    margin-bottom: 20px;
+}
+
+.menu a {
+    display: block;
+    color:var(--texto);
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    
+}
+
+.menu a:hover {
+    background-color:#84BF9E;
+}
+
+/*Contenido principal*/
+main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+main h2 {
+    color: #2e7d32;
+    margin-bottom: 15px;
+}
+
+main p {
+    margin-bottom: 20px;
+}
+
+/*Tarjetas*/
+.contenedor {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background-color:var(--blanco);
+    width: 200px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px #cccccc;
+}
+
+.tarjeta h3 {
+    color: #2e7d32;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    font-size: 35px;
+    font-weight: bold;
+    color: #388e3c;
+}
+
+.tarjeta span {
+    color: #666;
+    font-size: 14px;
+}
+
