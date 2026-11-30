@@ -24,3 +24,5 @@ btnDer.addEventListener("click", () => {
 contenedor.addEventListener("scroll", actualizarBotones);
 window.addEventListener("resize", actualizarBotones);
 actualizarBotones();
+
+//PLS FIX MY CODE THE ANOTHER SECCION IS NOT WORKING, I NEED TO SCROLL THE SECOND SECTION TOO, I HAVE TWO SECTIONS WITH THE SAME CLASS NAME, BUT I NEED TO SCROLL THEM INDEPENDENTLY.//

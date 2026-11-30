@@ -24,18 +24,23 @@ header {
     background-color:#efefef;
     color:var(--verde-principal);
     padding: 30px;
-    font-size: 20px;
     text-align: right;
     position: sticky;
     z-index: 999;
     top:0;
     font-weight: bold;
+}
+
+header h1 {
+    color:var(--verde-principal);
+    font-size: 40px;
     font-family:Verdana, Geneva, Tahoma, sans-serif;
+    margin-right: 20px;
 }
 
 /*Menu lateral*/
 .menu {
-    width: 220px;
+    width: 200px;
     height: 100vh;
     background-color:#f2f2f2cc;
     position: fixed;
@@ -50,6 +55,7 @@ header {
 .menu a {
     display: block;
     color:var(--texto-alt);
+    font-size: 18px;
     text-decoration: none;
     padding: 12px;
     margin-bottom: 8px;
@@ -71,6 +77,7 @@ main {
 main h2 {
     color:var(--texto-alt);
     margin-bottom: 15px;
+    font-size: 25px;
 }
 
 main p {
@@ -100,7 +107,7 @@ button:disabled {
   cursor:auto;
 }
 
-.contenedor2 {
+.contenedor2, .contenedor3 {
     display:flex;
     gap: 20px;
     overflow-x:auto;
@@ -137,12 +144,12 @@ button:disabled {
     margin-left: 5px;
     grid-column: 2;
     grid-row: 1;
-
+    font-size: 20px;
 }
 
 .tarjeta span {
     color: #666;
-    font-size: 14px;
+    font-size: 15px;
     background-color: #0070312b;
     border-radius: 10px;
     padding: 5px 10px;
@@ -154,3 +161,27 @@ button:disabled {
     grid-column: 2;
 }
 
+.stars-display {
+    --percent: calc(var(--rating) / 5 * 100%); /* Calcs %, --rating is the var */
+    display: inline-block;
+    font-size: 2rem;
+    line-height: 1;
+    grid-column: 1;
+    grid-row: 5;
+  }
+
+  .stars-display::before {
+    content: '★★★★★';
+    background: linear-gradient(90deg, #4C8564 var(--percent), #4c856439 var(--percent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tarjeta p{
+    font-size: 19px;
+    color:var(--texto-alt);
+    margin-top: 5px;
+    grid-column: 2;
+    grid-row: 5;
+}
