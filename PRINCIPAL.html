@@ -6,6 +6,7 @@
     <meta http-equiv="refresh" content="5">
     <title>eathy</title>
     <link rel="stylesheet" href="estilos_principal.css">
+    <script src="scrolling.js" defer></script>
 </head>
 <body>
     <header>
@@ -13,36 +14,39 @@
     </header>
 
     <nav class="menu">
-        <h2>Menu principal</h2>
 
-        <a href="#">🏠 Inicio</a>
-        <a href="#">🌿 Filtrado</a>
-        <a href="#">🧑‍🌾 Favoritos</a>
-        <a href="SESION.html">🚪 Cerrar sesión</a>
+        <a href="#">Inicio</a>
+        <a href="#">Filtrado</a>
+        <a href="#">Favoritos</a>
+        <a href="SESION.html">Cerrar sesión</a>
     </nav>
     <main>
         <h2>Recetas más populares</h2>
         <section class="contenedor">
-            <div class="tarjeta">
-                <h3>🌱 Plantas</h3>
-                <p>15</p>
-                <span>Plantas registradas</span>
+            <button id="btn-izq" type="button">ᐸ</button>
+            
+            <div class="contenedor2">
+                <div class="tarjeta">
+                    <img src="https://micocinadominicana.com/wp-content/uploads/2023/01/Beef-Quesadilla-My-Dominican-Kitchen-8.jpg" >
+                    <h3>Quesadillas</h3>
+                    <span>Queso</span>
+                    <span>Tortilla</span>
+                </div>
+                <div class="tarjeta">
+                    <h3>Molletes</h3>
+                    <span></span>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tacos</h3>
+                    <span></span>
+                </div>
+                <div class="tarjeta">
+                    <h3>Torta</h3>
+                    <span></span>
+                </div>
             </div>
-            <div class="tarjeta">
-                <h3>🥕 Cultivos</h3>
-                <p>8</p>
-                <span>Cultivos activos</span>
-            </div>
-            <div class="tarjeta">
-                <h3>💧 Riego</h3>
-                <p>3</p>
-                <span>Riegos pendientes</span>
-            </div>
-            <div class="tarjeta">
-                <h3>📆 Actividades</h3>
-                <p>5</p>
-                <span>Actividades programadas</span>
-            </div>
+            
+            <button id="btn-der" type="button">ᐳ</button>
         </section>
     </main>
     
