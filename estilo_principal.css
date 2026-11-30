@@ -107,7 +107,7 @@ button:disabled {
   cursor:auto;
 }
 
-.contenedor2, .contenedor3 {
+.contenedor2 {
     display:flex;
     gap: 20px;
     overflow-x:auto;
