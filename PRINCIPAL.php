@@ -38,20 +38,52 @@ if (!isset($_SESSION['nombre'])) {
             <div class="contenedor2">
                 <?php 
                 $conexion = new mysqli("localhost", "root", "", "eathy");
-                $stmt = $conexion->prepare("SELECT * FROM recetas WHERE id = ?");
-                for ($x = 5; $x <= 0;):
+                $hits = 0;
+
+                $stmt_receta = $conexion->prepare("SELECT * FROM recetas WHERE id = ?");
+                //$stmt_ingredientes = $conexion->prepare("SELECT * FROM recetas-ingredientes WHERE receta-id = ? LIMIT 2");
+
+                ?>
+
+                <?php for ($x = 100; $x >= 0;):?>
+
+                <?php
+                $stmt_receta ->bind_param("s", $x);
+                $stmt_receta ->execute();
+                $res_receta = $stmt_receta->get_result();
+                $row_receta = $res_receta->fetch_assoc();
+
+                //$stmt_ingredientes ->bind_param("s", $USER);
+                //$stmt_ingredientes->execute();
+                //$res_ingredientes = $stmt_ingredientes->get_result();
+                //$row_ingredientes = $res_ingredientes->fetch_assoc();
+
+                if ($row_receta === null) {
+                    $x--;
+                    continue;
+                }   
                 ?>
 
                 <div class="tarjeta">
-                    <img src="">
-                    <h3></h3>
-                    <span></span>
-                    <span></span>
+                    <img src="<?= htmlspecialchars($row_receta['thumbnail']) ?>">
+                    <h3><?= $row_receta['title']?> </h3>
+                    <span><?= $x?></span>
+                    <span><?= $x?> </span>
                 </div>
+                
+                <?php
+                $hits++;
+                if ($hits >= 5) {
+                    break;
+                }
+                $x--;
+                ?>
 
-                <?php 
-
+                <?php
                 endfor;
+                $stmt_receta->close();
+                //$stmt_ingredientes->close();
+                $conexion->close();
                 ?>
             </div>
             
