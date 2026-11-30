@@ -1,6 +1,8 @@
 <?php
 session_start();
 //Proteger la pagina: solo con sesion iniciada
+
+//testeando diddybluda
 if (!isset($_SESSION['nombre'])) {
     header("Location: SESION.php");
     exit();
