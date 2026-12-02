@@ -61,7 +61,8 @@ if (!isset($_SESSION['nombre'])) {
                 if ($row_receta === null) {
                     $x--;
                     continue;
-                }   
+                }
+                $rating = $row_receta['rating'];
                 ?>
 
                 <div class="tarjeta">
@@ -69,6 +70,8 @@ if (!isset($_SESSION['nombre'])) {
                     <h3><?= $row_receta['title']?> </h3>
                     <span><?= $x?></span>
                     <span><?= $x?> </span>
+                    <div class="stars-display" style="--rating: <?= $rating?>;" ></div>
+                    <p> <?= $rating?> / 5</p>
                 </div>
                 
                 <?php
