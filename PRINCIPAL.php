@@ -67,7 +67,7 @@ if (!isset($_SESSION['nombre'])) {
                 <?php for ($x = 100; $x >= 0;): ?>
 
                 <?php
-                    $stmt_receta->bind_param("s", $x);
+                    $stmt_receta->bind_param("i", $x);
                     $stmt_receta->execute();
                     $res_receta = $stmt_receta->get_result();
                     $row_receta = $res_receta->fetch_assoc();
