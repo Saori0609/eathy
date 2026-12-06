@@ -71,7 +71,7 @@ if (!isset($_SESSION['id'])) {
 
                 $stmt_ingredientes = $conexion->prepare("SELECT * FROM `recetas-ingredientes`
                 INNER JOIN `ingredientes` ON `recetas-ingredientes`.`ingrediente-id` = `ingredientes`.`id`
-                WHERE `receta-id` = ? ORDER BY `recetas-ingredientes`.`id` ASC LIMIT 2;");
+                WHERE `receta-id` = ? ORDER BY `recetas-ingredientes`.`id` ASC LIMIT 3 ;");
                 ?>
 
                 <?php while ($row = $res->fetch_assoc()): ?>
