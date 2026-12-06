@@ -33,7 +33,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if($valido){
         session_regenerate_id(true);
-        $_SESSION['nombre'] = $row['nombre'];
         $_SESSION['id'] = $row['id'];
         header("Location: PRINCIPAL.php");
         exit();

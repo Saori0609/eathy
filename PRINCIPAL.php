@@ -3,7 +3,7 @@ session_start();
 //Proteger la pagina: solo con sesion iniciada
 
 //testeando diddybluda
-if (!isset($_SESSION['nombre'])) {
+if (!isset($_SESSION['id'])) {
     header("Location: SESION.php");
     exit();
 }
@@ -57,58 +57,54 @@ if (!isset($_SESSION['nombre'])) {
             <div class="contenedor2">
                 <?php
                 $conexion = new mysqli("localhost", "root", "", "eathy");
+                if ($conexion->connect_error) {
+                    die("Error de conexion: " . $conexion->connect_error);
+                }
+                $conexion->set_charset("utf8mb4");
                 $hits = 0;
 
-                $stmt_receta = $conexion->prepare("SELECT * FROM recetas WHERE id = ?");
-                //$stmt_ingredientes = $conexion->prepare("SELECT * FROM recetas-ingredientes WHERE receta-id = ? LIMIT 2");
+                $stmt = $conexion->prepare("SELECT * FROM recetas
+                ORDER BY id DESC
+                LIMIT 5;");
+                $stmt->execute();
+                $res = $stmt->get_result();
 
+                $stmt_ingredientes = $conexion->prepare("SELECT * FROM `recetas-ingredientes`
+                INNER JOIN `ingredientes` ON `recetas-ingredientes`.`ingrediente-id` = `ingredientes`.`id`
+                WHERE `receta-id` = ? ORDER BY `recetas-ingredientes`.`id` ASC LIMIT 2;");
                 ?>
 
-                <?php for ($x = 100; $x >= 0;): ?>
+                <?php while ($row = $res->fetch_assoc()): ?>
 
-                <?php
-                    $stmt_receta->bind_param("i", $x);
-                    $stmt_receta->execute();
-                    $res_receta = $stmt_receta->get_result();
-                    $row_receta = $res_receta->fetch_assoc();
+                    <?php
+                    //htmlspecialchars($row['id']);
+                    $rating = $row['rating'];
+                    $params = [
+                        'id' => $row['id'],
+                    ];
 
-                    //$stmt_ingredientes ->bind_param("s", $USER);
-                    //$stmt_ingredientes->execute();
-                    //$res_ingredientes = $stmt_ingredientes->get_result();
-                    //$row_ingredientes = $res_ingredientes->fetch_assoc();
-
-                    if ($row_receta === null) {
-                        $x--;
-                        continue;
-                    }
-
-                    $thumbnail = htmlspecialchars($row_receta['thumbnail']);
-                    $title = htmlspecialchars($row_receta['title']);
-                    $rating = $row_receta['rating'];
-
+                    $queryString = http_build_query($params);
+                    $url = 'RECETA.php?' . $queryString;
+                    $stmt_ingredientes->bind_param('i',$row['id']);
+                    $stmt_ingredientes->execute();
+                    $res_ingredientes = $stmt_ingredientes->get_result();
                     ?>
 
-                <div class="tarjeta">
-                    <img src="<?= $thumbnail ?>">
-                    <h3><?= $title ?> </h3>
-                    <span><?= $x ?></span>
-                    <span><?= $x ?> </span>
-                    <div class="stars-display" style="--rating: <?= $rating ?>;"></div>
-                    <p> <?= $rating ?> / 5</p>
-                </div>
+                    <div class="tarjeta">
+                        <img src="<?= htmlspecialchars($row['thumbnail']) ?>">
+                        <h3><?= htmlspecialchars($row['title']) ?> </h3>
+                        <?php while ($row_ingredientes = $res_ingredientes->fetch_assoc()): ?>
+                            <span><?=$row_ingredientes['nombre']?></span>
+                        <?php endwhile; ?>
+                        
+                        <div class="stars-display" style="--rating: <?= $rating ?>;"></div>
+                        <p> <?= $rating ?> / 5</p>
+                        <button onclick="window.location.href='<?= $url ?>'">Ver receta</button>
+                    </div>
 
                 <?php
-                    $hits++;
-                    if ($hits >= 5) {
-                        break;
-                    }
-                    $x--;
-                    ?>
-
-                <?php
-                endfor;
-                $stmt_receta->close();
-                //$stmt_ingredientes->close();
+                endwhile;
+                $stmt->close();
                 $conexion->close();
                 ?>
             </div>
