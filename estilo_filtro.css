@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    --verde-oscuro: #28583A;
+    --verde-principal: #4C8564;
+    --verde-claro: #BFDBC5;
+    --crema: #e3e1e1;
+    --blanco: #F2F2F2;
+    --texto-alt: #5A6660;
+    --texto: #3F4742;
+    --gris: #68776a;
+    --verde-gris: #B1C4BA;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(#e3e1e1, #BFDBC5);
+    background-attachment: fixed;
+}
+
+/*Encabezado*/
+header {
+    background-color: #efefef;
+    color: var(--verde-principal);
+    padding: 30px;
+    text-align: right;
+    position: sticky;
+    z-index: 999;
+    top: 0;
+    font-weight: bold;
+}
+
+header h1 {
+    color: var(--verde-principal);
+    font-size: 40px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-right: 20px;
+}
+
+/*Menu lateral*/
+.menu {
+    width: 200px;
+    height: 100vh;
+    background-color: #f2f2f2cc;
+    position: fixed;
+    padding: 20px;
+    top: 0;
+    left: 0;
+    border-radius: 10px;
+    margin-top: 120px;
+}
+
+
+.menu a {
+    display: block;
+    color: var(--texto-alt);
+    font-size: 18px;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+
+}
+
+.menu a:hover {
+    background-color: #84bf9ea6;
+    color: var(--blanco);
+}
+
+main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+main h2 {
+    color: var(--texto-alt);
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+main p {
+    margin-bottom: 20px;
+}
+
+/*Estilos main*/
+/*search bar*/
+.search-container {
+  float: left;
+  overflow: hidden;
+  display: flex;
+  flex-wrap:nowrap;
+  width:300px;
+}
+
+input[type=text] {
+  padding: 6px;
+  margin: 8px 0 8px 8px;
+  font-size: 16px;
+  border: none;
+  background: #f2f2f2;
+  border-radius: 10px 0px 0px 10px;
+  flex-shrink: 0; 
+}
+
+input[type=text]:focus {
+  outline: 3px solid #4c856450;
+  border-color: var(--verde-gris);
+}
+
+.search-container button {
+  float: right;
+  padding: 6px 10px;
+  margin-top: 8px;
+  margin-right: 16px;
+  background: #f2f2f2;
+  font-size: 14.5px;
+  border: none;
+  cursor: pointer;
+  border-radius: 0px 10px 10px 0px;
+  flex-shrink: 0; 
+}
+
+.search-container button:hover {
+  background: #ccc;
+}
+
+/*dropdown*/
+.drop-filtro {
+  padding: 6px;
+  margin: 8px;
+  font-size: 16px;
+  border: none;
+  background: #f2f2f2;
+  border-radius: 10px;
+  flex-shrink: 0;
+  color:var(--texto)
+}
+
+/*Boton*/
+.btn-filtrar {
+  padding: 6px;
+  margin: 8px;
+  width:100px ;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  background: var(--verde-principal);
+  color:var(--blanco);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/*Contenedores con ingredientes*/
+.contenedor-opciones {
+    background-color: #ffffff5b;
+    width: 90%;
+    max-width: fit-content;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px #322e2e13;
+    gap: 8px;
+    grid-template-rows: auto auto auto auto 1fr;
+}
+
+.contenedor-opciones h3{
+   color: var(--texto-alt);
+    margin-bottom: 15px;
+    font-size: 25px; 
+}
+
+.filtro{
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
+.ingr-opt{
+    max-width: 400px ;
+}
+.contenedor-opciones input[type=checkbox]{
+    margin: 0px 0px 0px 10px;
+}
