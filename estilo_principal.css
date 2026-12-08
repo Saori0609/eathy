@@ -201,6 +201,7 @@ button:disabled {
     height: 40px;
     width: 120px;
     border: none;
+    font-weight: bold;
     padding: 10px 20px;
     border-radius: 10px;
     cursor: pointer;
