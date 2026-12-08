@@ -209,8 +209,12 @@ input[type=text]:focus {
 }
 
 .contenedor-selecc h3{
-   color: var(--texto-alt);
+    color: var(--texto-alt);
     margin-bottom: 15px;
     font-size: 20px; 
     text-align: center;
+}
+.contenedor-selecc .ingr-list{
+    margin-left: 30px;
+    color: var(--texto);
 }
