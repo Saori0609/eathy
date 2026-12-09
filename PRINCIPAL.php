@@ -31,12 +31,12 @@ if (!isset($_SESSION['id'])) {
                 <title>home</title>
                 <path fill="#4C8564" d="M10 20v-6h4v6h5v-8h3L12 3L2 12h3v8z" />
             </svg> Inicio</a>
-        <a href="#"> <svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
+        <a href="FILTRO.php"> <svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
                 fill="#4C8564">
                 <title fill="#4C8564">filter-variant</title>
                 <path fill="#4C8564" d="M6 13h12v-2H6M3 6v2h18V6M10 18h4v-2h-4z" />
             </svg> Filtrado</a>
-        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
+        <a href="FAVORITOS.php"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
                 fill="#4C8564">
                 <title fill="#4C8564">star</title>
                 <path fill="#4C8564"
@@ -70,7 +70,7 @@ if (!isset($_SESSION['id'])) {
                 $res = $stmt->get_result();
 
                 $stmt_ingredientes = $conexion->prepare("SELECT * FROM `recetas-ingredientes`
-                INNER JOIN `ingredientes` ON `recetas-ingredientes`.`ingrediente-id` = `ingredientes`.`id`
+                LEFT JOIN `ingredientes` ON `recetas-ingredientes`.`ingrediente-id` = `ingredientes`.`id`
                 WHERE `receta-id` = ? ORDER BY `recetas-ingredientes`.`id` ASC LIMIT 3 ;");
                 ?>
 
@@ -85,7 +85,7 @@ if (!isset($_SESSION['id'])) {
 
                     $queryString = http_build_query($params);
                     $url = 'RECETA.php?' . $queryString;
-                    $stmt_ingredientes->bind_param('i',$row['id']);
+                    $stmt_ingredientes->bind_param('i', $row['id']);
                     $stmt_ingredientes->execute();
                     $res_ingredientes = $stmt_ingredientes->get_result();
                     ?>
@@ -94,9 +94,9 @@ if (!isset($_SESSION['id'])) {
                         <img src="<?= htmlspecialchars($row['thumbnail']) ?>">
                         <h3><?= htmlspecialchars($row['title']) ?> </h3>
                         <?php while ($row_ingredientes = $res_ingredientes->fetch_assoc()): ?>
-                            <span><?=$row_ingredientes['nombre']?></span>
+                            <span><?= $row_ingredientes['nombre'] ?></span>
                         <?php endwhile; ?>
-                        
+
                         <div class="stars-display" style="--rating: <?= $rating ?>;"></div>
                         <p> <?= $rating ?> / 5</p>
                         <button onclick="window.location.href='<?= $url ?>'">Ver receta</button>

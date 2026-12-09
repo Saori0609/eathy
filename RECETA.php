@@ -1,6 +1,6 @@
 <?php
 session_start();
-$id = $_GET['id'] ?? '2';
+
 //Proteger la pagina: solo con sesion iniciada
 
 //testeando diddybluda
@@ -8,6 +8,13 @@ if (!isset($_SESSION['id'])) {
     header("Location: SESION.php");
     exit();
 }
+
+$receta_id = $_GET['id'] ?? '2';
+$user_id = $_SESSION['id'];
+
+$error = $_SESSION['error'] ?? '';
+unset($_SESSION['error']);
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,18 +39,18 @@ if (!isset($_SESSION['id'])) {
                 <title>home</title>
                 <path fill="#4C8564" d="M10 20v-6h4v6h5v-8h3L12 3L2 12h3v8z" />
             </svg> Inicio</a>
-        <a href="#"> <svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
+        <a href="FILTRO.php"> <svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
                 fill="#4C8564">
                 <title fill="#4C8564">filter-variant</title>
                 <path fill="#4C8564" d="M6 13h12v-2H6M3 6v2h18V6M10 18h4v-2h-4z" />
             </svg> Filtrado</a>
-        <a href="FAVORITOS.html"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
+        <a href="FAVORITOS.php"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
                 fill="#4C8564">
                 <title fill="#4C8564">star</title>
                 <path fill="#4C8564"
                     d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2L9.19 8.62L2 9.24l5.45 4.73L5.82 21z" />
             </svg> Favoritos</a>
-        <a href="SESION.html"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
+        <a href="logout.php"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
                 fill="#4C8564">
                 <title fill="#4C8564">exit-to-app</title>
                 <path fill="#4C8564"
@@ -52,7 +59,9 @@ if (!isset($_SESSION['id'])) {
     </nav>
     <main>
         <!--EVERYTHING IN HERE IS A PLACEHOLDER-->
-
+        <?php if ($error) : ?>
+            <?= htmlspecialchars($error) ?>
+        <?php endif; ?>
         <?php
         $conexion = new mysqli("localhost", "root", "", "eathy");
         if ($conexion->connect_error) {
@@ -61,15 +70,15 @@ if (!isset($_SESSION['id'])) {
         $conexion->set_charset("utf8mb4");
 
         $stmt = $conexion->prepare("SELECT * FROM `recetas`
-                INNER JOIN `recetas-ingredientes` ON `recetas`.`id` = `recetas-ingredientes`.`receta-id` 
-                INNER JOIN `ingredientes` ON `recetas-ingredientes`.`ingrediente-id` = `ingredientes`.`id`
+                LEFT JOIN `recetas-ingredientes` ON `recetas`.`id` = `recetas-ingredientes`.`receta-id` 
+                LEFT JOIN `ingredientes` ON `recetas-ingredientes`.`ingrediente-id` = `ingredientes`.`id`
                 WHERE `recetas`.`id` = ?;");
-        $stmt->bind_param("i", $id);
+        $stmt->bind_param("i", $receta_id);
         $stmt->execute();
         $res = $stmt->get_result();
         $row = $res->fetch_row();
         //echo json_encode($row);
-        
+
         $titulo = trim($row[1]);
         $autor = trim($row[2]);
         $calificacion = trim($row[3]);
@@ -87,7 +96,7 @@ if (!isset($_SESSION['id'])) {
                 <span><?= $calificacion ?></span>
                 <h3>Ingredientes</h3>
                 <ul>
-                    <?php 
+                    <?php
                     $stmt->execute();
                     $res = $stmt->get_result();
                     while ($row = $res->fetch_row()):
@@ -98,27 +107,46 @@ if (!isset($_SESSION['id'])) {
                         <li><?= $ingrediente ?></li>
                     <?php
                     endwhile;
-                    $stmt->close();
-                    $conexion->close();
+
                     ?>
                 </ul>
                 <p class="contenido"><?= htmlspecialchars($contenido) ?></p>
-                <button>Guardar en Favoritos ★</button>
+
+                <?php
+                $stmt = $conexion->prepare("SELECT * FROM `usuarios-favoritos` WHERE `usuario-id` = ? AND `receta-id` = ? ");
+                $stmt->bind_param("ii", $user_id, $receta_id);
+                $stmt->execute();
+                $res = $stmt->get_result();
+                $stmt->close();
+                $conexion->close();
+                ?>
+
+                <?php if ($res->fetch_row()) : ?>
+
+                    <button type="submit" name="remove" form="update-favorite">Eliminar de Favoritos ☆</button>
+
+                <?php else : ?>
+
+                    <button type="submit" name="add" form="update-favorite">Guardar en Favoritos ★</button>
+                <?php endif; ?>
+
+                <form id="update-favorite" action=<?= 'favorite.php?id=' . $receta_id ?> method="POST">
+                </form>
 
         </div>
 
         <div class="formulario">
             <h2>Reseña</h2>
-            <form action="">
+            <form action=<?= 'post_review.php?id=' . $receta_id ?> method="POST">
                 <label for="nombre">Nombre</label>
-                <input id="nombre" class="nombre" type="text" autocomplete="name" required>
+                <input id="nombre" class="nombre" name="nombre" type="text" autocomplete="name" required>
 
                 <label for="comentario">Comentario</label>
-                <textarea id="comentario" class="comentario" rows="4" required></textarea>
+                <textarea id="comentario" class="comentario" name="comentario" rows="4" required></textarea>
 
                 <label for="rating">Rate this item:</label><br>
-                <input id="rating" class="star-slider" type="range" min="0.5" max="5" step="0.5" value="2.5"
-                    oninput="this.style.setProperty('--val', this.value)">
+                <input id="rating" class="star-slider" name="rating" type="range" min="0.5" max="5" step="0.5"
+                    value="2.5" oninput="this.style.setProperty('--val', this.value)">
 
                 <button type="submit">Enviar Formulario</button>
 
