@@ -12,10 +12,10 @@ if (!isset($_SESSION['id'])) {
 $search = $_GET['search'] ?? '';
 $search = is_string($search) ? trim($search) : '';
 
-$postedIngredients = $_GET['ingredientes'] ?? [];
+$posted_ingredients = $_GET['ingredientes'] ?? [];
 $ingredients = [];
-if (is_array($postedIngredients)) {
-    foreach ($postedIngredients as $ingredient) {
+if (is_array($posted_ingredients)) {
+    foreach ($posted_ingredients as $ingredient) {
         if (is_string($ingredient) && trim($ingredient) !== '') {
             $ingredients[] = trim($ingredient);
         }
@@ -23,12 +23,12 @@ if (is_array($postedIngredients)) {
     $ingredients = array_values(array_unique($ingredients));
 }
 
-$hasFilters = $search !== '' || $ingredients !== [];
+$has_filters = $search !== '' || $ingredients !== [];
 $results = null;
 $stmt_ingredientes = null;
 $conexion = null;
 
-if ($hasFilters) {
+if ($has_filters) {
     $conexion = new mysqli("localhost", "root", "", "eathy");
     if ($conexion->connect_error) {
         die("Error de conexion: " . $conexion->connect_error);
@@ -51,8 +51,8 @@ if ($hasFilters) {
                 WHERE ri.`receta-id` = r.id AND i.nombre LIKE ?
             )
         )";
-        $searchTerm = '%' . $search . '%';
-        array_push($params, $searchTerm, $searchTerm, $searchTerm, $searchTerm);
+        $search_term = '%' . $search . '%';
+        array_push($params, $search_term, $search_term, $search_term, $search_term);
         $types .= 'ssss';
     }
 
@@ -76,11 +76,11 @@ if ($hasFilters) {
         die("Error al preparar la busqueda: " . $conexion->error);
     }
 
-    $bindParams = [$types];
+    $bind_params = [$types];
     foreach ($params as $index => $value) {
-        $bindParams[] = &$params[$index];
+        $bind_params[] = &$params[$index];
     }
-    call_user_func_array([$stmt, 'bind_param'], $bindParams);
+    call_user_func_array([$stmt, 'bind_param'], $bind_params);
 
     if (!$stmt->execute()) {
         die("Error al buscar recetas: " . $stmt->error);
@@ -97,7 +97,7 @@ if ($hasFilters) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="60">
+
     <title>eathy</title>
     <link rel="stylesheet" href="estilo_principal.css">
     <script src="scrolling.js" defer></script>
@@ -131,7 +131,7 @@ if ($hasFilters) {
         <h2>Resultados</h2>
 
         <div class="contenedor3">
-            <?php if (!$hasFilters): ?>
+            <?php if (!$has_filters): ?>
                 <p>Ingresa un texto o selecciona al menos un ingrediente para buscar recetas.</p>
             <?php elseif ($results->num_rows === 0): ?>
                 <p>No se encontraron recetas con esos filtros.</p>

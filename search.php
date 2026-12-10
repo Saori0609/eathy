@@ -4,11 +4,11 @@ session_start();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$search = $_POST['search'] ?? '';
 	$search = is_string($search) ? trim($search) : '';
-	$postedIngredients = $_POST['ingredientes'] ?? [];
+	$posted_ingredients = $_POST['ingredientes'] ?? [];
 	$ingredientes = [];
 
-	if (is_array($postedIngredients)) {
-		foreach ($postedIngredients as $ingrediente) {
+	if (is_array($posted_ingredients)) {
+		foreach ($posted_ingredients as $ingrediente) {
 			if (is_string($ingrediente) && trim($ingrediente) !== '') {
 				$ingredientes[] = trim($ingrediente);
 			}

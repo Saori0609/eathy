@@ -48,6 +48,14 @@ if (!isset($_SESSION['id'])) {
                 <path fill="#4C8564"
                     d="M19 3H5c-1.11 0-2 .89-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-8.92 12.58L11.5 17l5-5l-5-5l-1.42 1.41L12.67 11H3v2h9.67z" />
             </svg> Cerrar sesión</a>
+        <?php if ((int) $_SESSION['id'] == 2) : ?>
+            <a href="admin_recipes.php"><svg xmlns="http://www.w3.org/2000/svg" width="28px" height="28px" viewBox="0 0 21 21"
+                fill="#4C8564">
+                <title fill="#4C8564">exit-to-app</title>
+                <path fill="#4C8564"
+                    d="M19 3H5c-1.11 0-2 .89-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-8.92 12.58L11.5 17l5-5l-5-5l-1.42 1.41L12.67 11H3v2h9.67z" />
+            </svg> Panel de admin</a>
+        <?php endif ?>
     </nav>
     <main>
         <h2>Recetas más populares</h2>

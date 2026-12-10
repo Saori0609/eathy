@@ -32,9 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove'])) {
     if (!empty($receta_id) && !empty($user_id)) {
         $stmt->bind_param("ii", $user_id, $receta_id);
         $stmt->execute();
-        $_SESSION['error'] = "T.";
+        $_SESSION['error'] = "Receta agregada exitosamente";
     } else {
-        $_SESSION['error'] = "algo hiciste mal bro";
+        $_SESSION['error'] = "Error al agregar la receta";
     }
     $stmt->close();
     $conexion->close();
@@ -42,6 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove'])) {
     exit();
 }
 $conexion->close();
-$_SESSION['error'] = $_POST['remove'] . $_POST['add'];
+$_SESSION['error'] = "";
 header("Location: " . "RECETA.php?id=" . $receta_id);
 exit();

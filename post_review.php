@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
         $_SESSION['error'] = "Tu reseña ha sido publicada.";
     } else {
-        $_SESSION['error'] = "nombre: " . $name . "contenido: " . $comment . "rating: " . $rating . "id: " . $receta_id;
+        $_SESSION['error'] = "Error al publicar la reseña";
     }
     $stmt->close();
     $conexion->close();

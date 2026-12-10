@@ -8,6 +8,32 @@ if ($conexion->connect_error) {
 $conexion->set_charset("utf8mb4");
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['crear'])) {
+        $email = trim($_POST['usuario'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        $stmt = $conexion->prepare('SELECT id FROM usuarios WHERE email = ?');
+        $stmt->bind_param('s', $email);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
+        $account_exists = $resultado->num_rows > 0;
+        $stmt->close();
+
+        if ($account_exists) {
+            $_SESSION['error'] = 'Ya existe una cuenta con ese email.';
+        } else {
+            $stmt = $conexion->prepare('INSERT INTO usuarios (email, password) VALUES (?, ?)');
+            $stmt->bind_param('ss', $email, $password);
+            $stmt->execute();
+            $stmt->close();
+            $_SESSION['error'] = 'Cuenta creada. Ya puedes iniciar sesión.';
+        }
+
+        $conexion->close();
+        header('Location: SESION.php');
+        exit();
+    }
+
     $USER = trim($_POST['usuario'] ?? '');
     $PASS = $_POST['password'] ?? '';
 

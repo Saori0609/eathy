@@ -22,7 +22,7 @@ unset($_SESSION['error']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="60">
+    
     <title>eathy</title>
     <link rel="stylesheet" href="estilo_principal.css">
     <script src="scrolling.js" defer></script>
@@ -117,8 +117,6 @@ unset($_SESSION['error']);
                 $stmt->bind_param("ii", $user_id, $receta_id);
                 $stmt->execute();
                 $res = $stmt->get_result();
-                $stmt->close();
-                $conexion->close();
                 ?>
 
                 <?php if ($res->fetch_row()) : ?>
@@ -153,11 +151,22 @@ unset($_SESSION['error']);
             </form>
 
         </div>
-
+        <?php
+        $stmt = $conexion->prepare("SELECT * FROM `recetas-reseñas` WHERE `receta-id` = ? ORDER BY id DESC");
+        $stmt->bind_param("i", $receta_id);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $stmt->close();
+        $conexion->close();
+        ?>
+        <?php while($row=$res->fetch_assoc()): ?>
         <div class="comentarios">
-
+            <h3><?= $row['nombre'] ?></h3>
+            <p><?= $row['contenido'] ?></p>
+            <div class="stars-display" style="--rating: <?= $row['rating'] ?>;"></div>
+            <span><?= $row['rating'] ?></span>
         </div>
-
+        <?php endwhile ?>
     </main>
 
 </body>

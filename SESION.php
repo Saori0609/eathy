@@ -11,7 +11,7 @@ unset($_SESSION['error']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="60">
+    
     <title>eathy</title>
     <link rel="stylesheet" href="estilos_sesion.css">
 </head>
@@ -57,8 +57,11 @@ unset($_SESSION['error']);
                             autocomplete="current-password" required>
 
                     </div>
+                    <button type="submit" class="btn-login" name="crear" style="background: #BFDBC5; color: #3F4742;">
+                        Crear cuenta
+                    </button>
                     <button type="submit" class="btn-login" name="inicio">
-                        Inciar Sesión
+                        Iniciar Sesión
                     </button>
                 </form>
 
