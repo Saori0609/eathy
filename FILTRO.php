@@ -59,9 +59,9 @@ unset($_SESSION['error']);
 	</nav>
 	<main class="main">
 		<h2>Filtro de ingredientes</h2>
+		<form method="post" action="search.php">
 		<div class="top bar">
 			<div class="search-container">
-				<form action="/action_page.php">
 					<input type="text" placeholder="Search.." name="search">
 					<button type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
 							viewBox="0 0 24 24" fill="#b9b9b9">
@@ -69,7 +69,6 @@ unset($_SESSION['error']);
 							<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
 								stroke-width="2" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6" />
 						</svg></button>
-				</form>
 			</div>
 			<select class="drop-filtro" id="categoria">
 				<?php
@@ -81,13 +80,15 @@ unset($_SESSION['error']);
 				$res = $stmt->get_result();
 
 				?>
+				<option value="">
+				</option>
 				<?php while ($row = $res->fetch_assoc()): ?>
 					<option value=<?= $row['nombre'] ?>>
 						<?= $row['nombre'] ?>
 					</option>
 				<?php endwhile ?>
 			</select>
-			<button class="btn-filtrar">Buscar</button>
+			<button class="btn-filtrar" type="submit">Buscar</button>
 		</div>
 
 		<div class="botton-part">
@@ -111,44 +112,45 @@ unset($_SESSION['error']);
 				<?php while ($row = $res->fetch_assoc()): ?>
 					<?php if ($categoriaActual !== $row['categoria_id']): ?>
 						<?php if ($categoriaActual !== null): ?>
-							</div>
-						</section>
-						<?php endif; ?>
-						<?php $categoriaActual = $row['categoria_id']; ?>
-					<section class="contenedor-opciones">
-						<h3>
-							<?= htmlspecialchars($row['categoria_nombre']) ?>
-						</h3>
-						<div class="filtro">
-					<?php endif; ?>
-					<?php if ($row['ingrediente_id'] !== null): ?>
-							<div class="ingr-opt">
-								<input type="checkbox"
-									id="ingrediente-<?= (int) $row['ingrediente_id'] ?>"
-									name="<?= htmlspecialchars($row['ingrediente_nombre']) ?>">
-								<label for="ingrediente-<?= (int) $row['ingrediente_id'] ?>">
-									<?= htmlspecialchars($row['ingrediente_nombre']) ?>
-								</label>
-							</div>
-					<?php endif; ?>
-				<?php endwhile; ?>
-				<?php if ($categoriaActual !== null): ?>
-					</div>
-				</section>
-				<?php endif; ?>
-				<?php
-				$stmt->close();
-				$conexion->close();
-				?>
 			</div>
-
-
-			<section class="contenedor-selecc">
-				<h3>Ingredientes seleccionados</h3>
-				<div class="ingr-select">
-					<ul class="ingr-list"></ul>
-				</div>
 			</section>
+		<?php endif; ?>
+		<?php $categoriaActual = $row['categoria_id']; ?>
+		<section class="contenedor-opciones">
+			<h3>
+				<?= htmlspecialchars($row['categoria_nombre']) ?>
+			</h3>
+			<div class="filtro">
+			<?php endif; ?>
+			<?php if ($row['ingrediente_id'] !== null): ?>
+				<div class="ingr-opt">
+					<input type="checkbox" id="ingrediente-<?= (int) $row['ingrediente_id'] ?>"
+						name="ingredientes[]"
+						value="<?= htmlspecialchars($row['ingrediente_nombre'], ENT_QUOTES, 'UTF-8') ?>">
+					<label for="ingrediente-<?= (int) $row['ingrediente_id'] ?>">
+						<?= htmlspecialchars($row['ingrediente_nombre']) ?>
+					</label>
+				</div>
+			<?php endif; ?>
+		<?php endwhile; ?>
+		<?php if ($categoriaActual !== null): ?>
+			</div>
+		</section>
+	<?php endif; ?>
+	<?php
+	$stmt->close();
+	$conexion->close();
+	?>
+		</div>
+
+
+		<section class="contenedor-selecc">
+			<h3>Ingredientes seleccionados</h3>
+			<div class="ingr-select">
+				<ul class="ingr-list"></ul>
+			</div>
+		</section>
+		</form>
 		</div>
 	</main>
 

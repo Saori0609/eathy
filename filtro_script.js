@@ -1,5 +1,31 @@
 //copilot
 document.addEventListener("DOMContentLoaded", function () {
+    const categoria = document.querySelector("select#categoria.drop-filtro");
+    const seccionesCategoria = document.querySelectorAll(
+        ".container-squared section.contenedor-opciones"
+    );
+
+    function mostrarCategoriaSeleccionada() {
+        if (!categoria) {
+            return;
+        }
+
+        seccionesCategoria.forEach(function (seccion) {
+            const encabezado = seccion.querySelector("h3");
+            if (categoria.value == "") {
+                seccion.hidden = null;
+                return;
+            }
+            seccion.hidden = !encabezado ||
+                encabezado.textContent.trim() !== categoria.value.trim();
+        });
+    }
+
+    if (categoria) {
+        categoria.addEventListener("change", mostrarCategoriaSeleccionada);
+        mostrarCategoriaSeleccionada();
+    }
+
     const ingredientes = document.querySelectorAll(
         ".container-squared .ingr-opt input[type='checkbox']"
     );

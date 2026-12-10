@@ -1,0 +1,29 @@
+<?php
+session_start();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+	$search = $_POST['search'] ?? '';
+	$search = is_string($search) ? trim($search) : '';
+	$postedIngredients = $_POST['ingredientes'] ?? [];
+	$ingredientes = [];
+
+	if (is_array($postedIngredients)) {
+		foreach ($postedIngredients as $ingrediente) {
+			if (is_string($ingrediente) && trim($ingrediente) !== '') {
+				$ingredientes[] = trim($ingrediente);
+			}
+		}
+	}
+
+	$params = [];
+	if ($search !== '') {
+		$params['search'] = $search;
+	}
+	if ($ingredientes !== []) {
+		$params['ingredientes'] = $ingredientes;
+	}
+
+	$queryString = http_build_query($params);
+	header('Location: RESULTADOS.php' . ($queryString !== '' ? '?' . $queryString : ''));
+	exit();
+}

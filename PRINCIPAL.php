@@ -94,7 +94,7 @@ if (!isset($_SESSION['id'])) {
                         <img src="<?= htmlspecialchars($row['thumbnail']) ?>">
                         <h3><?= htmlspecialchars($row['title']) ?> </h3>
                         <?php while ($row_ingredientes = $res_ingredientes->fetch_assoc()): ?>
-                            <span><?= $row_ingredientes['nombre'] ?></span>
+                            <span><?= htmlspecialchars($row_ingredientes['nombre']) ?></span>
                         <?php endwhile; ?>
 
                         <div class="stars-display" style="--rating: <?= $rating ?>;"></div>

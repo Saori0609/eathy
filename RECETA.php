@@ -130,7 +130,7 @@ unset($_SESSION['error']);
                     <button type="submit" name="add" form="update-favorite">Guardar en Favoritos ★</button>
                 <?php endif; ?>
 
-                <form id="update-favorite" action=<?= 'favorite.php?id=' . $receta_id ?> method="POST">
+                <form id="update-favorite" action=<?= 'favorite.php?id=' . $receta_id ?> method="POST" hidden>
                 </form>
 
         </div>

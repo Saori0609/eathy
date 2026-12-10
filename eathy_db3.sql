@@ -44,155 +44,9 @@ CREATE TABLE IF NOT EXISTS `categoria-ingredientes` (
   KEY `FK_categoria-ingredientes_ingredientes` (`ingrediente-id`),
   CONSTRAINT `FK_categoria-ingredientes_categoria` FOREIGN KEY (`categoria-id`) REFERENCES `categoria` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_categoria-ingredientes_ingredientes` FOREIGN KEY (`ingrediente-id`) REFERENCES `ingredientes` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=136 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Volcando datos para la tabla eathy.categoria-ingredientes: ~0 rows (aproximadamente)
-
--- Volcando estructura para tabla eathy.ingredientes
-CREATE TABLE IF NOT EXISTS `ingredientes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `nombre` varchar(50) DEFAULT NULL,
-  PRIMARY KEY (`id`) USING HASH
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Volcando datos para la tabla eathy.ingredientes: ~1 rows (aproximadamente)
-INSERT IGNORE INTO `ingredientes` (`id`, `nombre`) VALUES
-	(5, 'Manzana'),
-	(6, 'Platano'),
-	(7, 'Pera'),
-	(8, 'Naranja'),
-	(9, 'Fresa'),
-	(10, 'Uva'),
-	(11, 'Mango'),
-	(12, 'Piña'),
-	(13, 'Sandia'),
-	(14, 'Melon'),
-	(15, 'Durazno'),
-	(16, 'Kiwi'),
-	(17, 'Papaya'),
-	(18, 'Limon'),
-	(19, 'Cereza'),
-	(20, 'Zanahoria'),
-	(21, 'Espinaca'),
-	(22, 'Brocoli'),
-	(23, 'Lechuga'),
-	(24, 'Tomate'),
-	(25, 'Cebolla'),
-	(26, 'Ajo'),
-	(27, 'Papa'),
-	(28, 'Pepino'),
-	(29, 'Pimiento'),
-	(30, 'Calabacin'),
-	(31, 'Coliflor'),
-	(32, 'Apio'),
-	(33, 'Champiñon'),
-	(34, 'Berenjena'),
-	(35, 'Pollo'),
-	(36, 'Res'),
-	(37, 'Cerdo'),
-	(38, 'Pavo'),
-	(39, 'Cordero'),
-	(40, 'Pato'),
-	(41, 'Conejo'),
-	(42, 'Ternera'),
-	(43, 'Costilla de cerdo'),
-	(44, 'Carne molida'),
-	(45, 'Pechuga de pollo'),
-	(46, 'Lomo de cerdo'),
-	(47, 'Chuleta'),
-	(48, 'Higado'),
-	(49, 'Salchicha'),
-	(50, 'Arroz'),
-	(51, 'Avena'),
-	(52, 'Quinoa'),
-	(53, 'Trigo'),
-	(54, 'Maiz'),
-	(55, 'Cebada'),
-	(56, 'Centeno'),
-	(57, 'Cuscus'),
-	(58, 'Harina de trigo'),
-	(59, 'Pasta'),
-	(60, 'Pan integral'),
-	(61, 'Bulgur'),
-	(62, 'Mijo'),
-	(63, 'Amaranto'),
-	(64, 'Tortillas de maiz'),
-	(65, 'Leche'),
-	(66, 'Queso'),
-	(67, 'Yogur natural'),
-	(68, 'Mantequilla'),
-	(69, 'Crema'),
-	(70, 'Requeson'),
-	(71, 'Queso cheddar'),
-	(72, 'Queso panela'),
-	(73, 'Kefir'),
-	(74, 'Leche evaporada'),
-	(75, 'Leche condensada'),
-	(76, 'Nata'),
-	(77, 'Queso parmesano'),
-	(78, 'Queso mozzarella'),
-	(79, 'Yogur griego'),
-	(80, 'Canela'),
-	(81, 'Pimienta'),
-	(82, 'Comino'),
-	(83, 'Paprika'),
-	(84, 'Oregano'),
-	(85, 'Tomillo'),
-	(86, 'Romero'),
-	(87, 'Curcuma'),
-	(88, 'Jengibre'),
-	(89, 'Nuez moscada'),
-	(90, 'Clavo'),
-	(91, 'Curry'),
-	(92, 'Chile en polvo'),
-	(93, 'Albahaca'),
-	(94, 'Laurel'),
-	(95, 'Aceite de oliva'),
-	(96, 'Mayonesa'),
-	(97, 'Mostaza'),
-	(98, 'Vinagre'),
-	(99, 'Salsa de soya'),
-	(100, 'Ketchup'),
-	(101, 'Salsa inglesa'),
-	(102, 'Aderezo Cesar'),
-	(103, 'Vinagre balsamico'),
-	(104, 'Tahini'),
-	(105, 'Salsa picante'),
-	(106, 'Miel'),
-	(107, 'Jugo de limon'),
-	(108, 'Pesto'),
-	(109, 'Salsa barbecue'),
-	(110, 'Chia'),
-	(111, 'Linaza'),
-	(112, 'Ajonjoli'),
-	(113, 'Semillas de girasol'),
-	(114, 'Semillas de calabaza'),
-	(115, 'Semillas de amapola'),
-	(116, 'Semillas de cañamo'),
-	(117, 'Sesamo negro'),
-	(118, 'Semillas de mostaza'),
-	(119, 'Nuez'),
-	(120, 'Almendra'),
-	(121, 'Pistache'),
-	(122, 'Cacahuate'),
-	(123, 'Avellana'),
-	(124, 'Nuez de la India'),
-	(125, 'Cacao'),
-	(126, 'Sal'),
-	(127, 'Azucar'),
-	(128, 'Agua'),
-	(129, 'Cafe'),
-	(130, 'Vainilla'),
-	(131, 'Levadura'),
-	(132, 'Bicarbonato'),
-	(133, 'Caldo de pollo'),
-	(134, 'Gelatina'),
-	(135, 'Coco rallado'),
-	(136, 'Chocolate oscuro'),
-	(137, 'Maicena'),
-	(138, 'Tofu'),
-	(139, 'Miso');
-
+-- Volcando datos para la tabla eathy.categoria-ingredientes: ~135 rows (aproximadamente)
 INSERT IGNORE INTO `categoria-ingredientes` (`id`, `categoria-id`, `ingrediente-id`) VALUES
 	(1, 11, 5),
 	(2, 11, 6),
@@ -330,6 +184,151 @@ INSERT IGNORE INTO `categoria-ingredientes` (`id`, `categoria-id`, `ingrediente-
 	(134, 19, 138),
 	(135, 19, 139);
 
+-- Volcando estructura para tabla eathy.ingredientes
+CREATE TABLE IF NOT EXISTS `ingredientes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`) USING HASH
+) ENGINE=InnoDB AUTO_INCREMENT=140 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Volcando datos para la tabla eathy.ingredientes: ~135 rows (aproximadamente)
+INSERT IGNORE INTO `ingredientes` (`id`, `nombre`) VALUES
+	(5, 'Manzana'),
+	(6, 'Platano'),
+	(7, 'Pera'),
+	(8, 'Naranja'),
+	(9, 'Fresa'),
+	(10, 'Uva'),
+	(11, 'Mango'),
+	(12, 'Piña'),
+	(13, 'Sandia'),
+	(14, 'Melon'),
+	(15, 'Durazno'),
+	(16, 'Kiwi'),
+	(17, 'Papaya'),
+	(18, 'Limon'),
+	(19, 'Cereza'),
+	(20, 'Zanahoria'),
+	(21, 'Espinaca'),
+	(22, 'Brocoli'),
+	(23, 'Lechuga'),
+	(24, 'Tomate'),
+	(25, 'Cebolla'),
+	(26, 'Ajo'),
+	(27, 'Papa'),
+	(28, 'Pepino'),
+	(29, 'Pimiento'),
+	(30, 'Calabacin'),
+	(31, 'Coliflor'),
+	(32, 'Apio'),
+	(33, 'Champiñon'),
+	(34, 'Berenjena'),
+	(35, 'Pollo'),
+	(36, 'Res'),
+	(37, 'Cerdo'),
+	(38, 'Pavo'),
+	(39, 'Cordero'),
+	(40, 'Pato'),
+	(41, 'Conejo'),
+	(42, 'Ternera'),
+	(43, 'Costilla de cerdo'),
+	(44, 'Carne molida'),
+	(45, 'Pechuga de pollo'),
+	(46, 'Lomo de cerdo'),
+	(47, 'Chuleta'),
+	(48, 'Higado'),
+	(49, 'Salchicha'),
+	(50, 'Arroz'),
+	(51, 'Avena'),
+	(52, 'Quinoa'),
+	(53, 'Trigo'),
+	(54, 'Maiz'),
+	(55, 'Cebada'),
+	(56, 'Centeno'),
+	(57, 'Cuscus'),
+	(58, 'Harina de trigo'),
+	(59, 'Pasta'),
+	(60, 'Pan integral'),
+	(61, 'Bulgur'),
+	(62, 'Mijo'),
+	(63, 'Amaranto'),
+	(64, 'Tortillas de maiz'),
+	(65, 'Leche'),
+	(66, 'Queso'),
+	(67, 'Yogur natural'),
+	(68, 'Mantequilla'),
+	(69, 'Crema'),
+	(70, 'Requeson'),
+	(71, 'Queso cheddar'),
+	(72, 'Queso panela'),
+	(73, 'Kefir'),
+	(74, 'Leche evaporada'),
+	(75, 'Leche condensada'),
+	(76, 'Nata'),
+	(77, 'Queso parmesano'),
+	(78, 'Queso mozzarella'),
+	(79, 'Yogur griego'),
+	(80, 'Canela'),
+	(81, 'Pimienta'),
+	(82, 'Comino'),
+	(83, 'Paprika'),
+	(84, 'Oregano'),
+	(85, 'Tomillo'),
+	(86, 'Romero'),
+	(87, 'Curcuma'),
+	(88, 'Jengibre'),
+	(89, 'Nuez moscada'),
+	(90, 'Clavo'),
+	(91, 'Curry'),
+	(92, 'Chile en polvo'),
+	(93, 'Albahaca'),
+	(94, 'Laurel'),
+	(95, 'Aceite de oliva'),
+	(96, 'Mayonesa'),
+	(97, 'Mostaza'),
+	(98, 'Vinagre'),
+	(99, 'Salsa de soya'),
+	(100, 'Ketchup'),
+	(101, 'Salsa inglesa'),
+	(102, 'Aderezo Cesar'),
+	(103, 'Vinagre balsamico'),
+	(104, 'Tahini'),
+	(105, 'Salsa picante'),
+	(106, 'Miel'),
+	(107, 'Jugo de limon'),
+	(108, 'Pesto'),
+	(109, 'Salsa barbecue'),
+	(110, 'Chia'),
+	(111, 'Linaza'),
+	(112, 'Ajonjoli'),
+	(113, 'Semillas de girasol'),
+	(114, 'Semillas de calabaza'),
+	(115, 'Semillas de amapola'),
+	(116, 'Semillas de cañamo'),
+	(117, 'Sesamo negro'),
+	(118, 'Semillas de mostaza'),
+	(119, 'Nuez'),
+	(120, 'Almendra'),
+	(121, 'Pistache'),
+	(122, 'Cacahuate'),
+	(123, 'Avellana'),
+	(124, 'Nuez de la India'),
+	(125, 'Cacao'),
+	(126, 'Sal'),
+	(127, 'Azucar'),
+	(128, 'Agua'),
+	(129, 'Cafe'),
+	(130, 'Vainilla'),
+	(131, 'Levadura'),
+	(132, 'Bicarbonato'),
+	(133, 'Caldo de pollo'),
+	(134, 'Gelatina'),
+	(135, 'Coco rallado'),
+	(136, 'Chocolate oscuro'),
+	(137, 'Maicena'),
+	(138, 'Tofu'),
+	(139, 'Miso');
+
 -- Volcando estructura para tabla eathy.recetas
 CREATE TABLE IF NOT EXISTS `recetas` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -342,11 +341,13 @@ CREATE TABLE IF NOT EXISTS `recetas` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Volcando datos para la tabla eathy.recetas: ~3 rows (aproximadamente)
+-- Volcando datos para la tabla eathy.recetas: ~5 rows (aproximadamente)
 INSERT IGNORE INTO `recetas` (`id`, `title`, `author`, `rating`, `content`, `thumbnail`, `comment`) VALUES
 	(1, 'Receta 1', 'Eathy Devs', 5.0, 'Hola', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Placeholder'),
 	(2, 'Receta 2', 'Eathy Devs', 2.0, 'Primero vamos a kjsdfjfkdsfdshfkjdshfkjhfjhfkjhfdkfjs lorem impsum', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Hola amiguitos, en esta receta vamos a hacer unos hot cakes de huevo de dinosaurio. Aqui les va mi super receta asi bien intenta '),
-	(3, 'Receta 3', 'Eathy Devs', 3.0, 'Hola', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Placeholder');
+	(3, 'Receta 3', 'Eathy Devs', 3.0, 'Hola', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Placeholder'),
+	(4, 'Quesadillas de pollo', 'Eathy Devs', 4.5, 'Rellena las tortillas con pollo y queso, y cocinalas hasta que el queso se derrita.', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Receta de ejemplo para busquedas por ingredientes.'),
+	(5, 'Ensalada de frutas', 'Eathy Devs', 4.7, 'Mezcla manzana y platano con yogur natural para una ensalada fresca.', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Receta de ejemplo para busquedas por ingredientes.');
 
 -- Volcando estructura para tabla eathy.recetas-ingredientes
 CREATE TABLE IF NOT EXISTS `recetas-ingredientes` (
@@ -358,9 +359,16 @@ CREATE TABLE IF NOT EXISTS `recetas-ingredientes` (
   KEY `FK_recetas-ingredientes_recetas` (`receta-id`),
   CONSTRAINT `FK_recetas-ingredientes_ingredientes` FOREIGN KEY (`ingrediente-id`) REFERENCES `ingredientes` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_recetas-ingredientes_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Volcando datos para la tabla eathy.recetas-ingredientes: ~0 rows (aproximadamente)
+-- Volcando datos para la tabla eathy.recetas-ingredientes: ~6 rows (aproximadamente)
+INSERT IGNORE INTO `recetas-ingredientes` (`id`, `receta-id`, `ingrediente-id`) VALUES
+	(9, 4, 35),
+	(10, 4, 66),
+	(11, 4, 64),
+	(12, 5, 5),
+	(13, 5, 6),
+	(14, 5, 67);
 
 -- Volcando estructura para tabla eathy.recetas-reseñas
 CREATE TABLE IF NOT EXISTS `recetas-reseñas` (
@@ -369,28 +377,31 @@ CREATE TABLE IF NOT EXISTS `recetas-reseñas` (
   `contenido` text NOT NULL DEFAULT '',
   `rating` decimal(3,1) NOT NULL,
   `nombre` varchar(50) DEFAULT NULL,
+  `usuario-id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `FK_recetas-reseñas_recetas` (`receta-id`) USING BTREE,
-  CONSTRAINT `FK_recetas-reseñas_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  KEY `FK_recetas-reseñas_usuarios` (`usuario-id`),
+  CONSTRAINT `FK_recetas-reseñas_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `FK_recetas-reseñas_usuarios` FOREIGN KEY (`usuario-id`) REFERENCES `usuarios` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.recetas-reseñas: ~15 rows (aproximadamente)
-INSERT IGNORE INTO `recetas-reseñas` (`id`, `receta-id`, `contenido`, `rating`, `nombre`) VALUES
-	(1, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Hola'),
-	(2, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Adios'),
-	(3, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Hello'),
-	(4, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Goodbye'),
-	(5, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Bonjour'),
-	(6, 1, 'Rese;a del usuario 4 en receta 1', 5.0, 'Ciao'),
-	(7, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Ni hao'),
-	(8, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Alo'),
-	(9, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Gutenmorgen'),
-	(10, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Gutentag'),
-	(11, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Nose'),
-	(12, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'JASKJODFSFJSD'),
-	(13, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'ksdjidfokfjsdklf'),
-	(14, 2, '123123123', 2.0, '123'),
-	(15, 2, '123', 5.0, 'Hola amigos');
+INSERT IGNORE INTO `recetas-reseñas` (`id`, `receta-id`, `contenido`, `rating`, `nombre`, `usuario-id`) VALUES
+	(1, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Hola', 3),
+	(2, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Adios', 3),
+	(3, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Hello', 3),
+	(4, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Goodbye', 3),
+	(5, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Bonjour', 3),
+	(6, 1, 'Rese;a del usuario 4 en receta 1', 5.0, 'Ciao', 2),
+	(7, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Ni hao', 2),
+	(8, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Alo', 2),
+	(9, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Gutenmorgen', 2),
+	(10, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Gutentag', 2),
+	(11, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'Nose', 4),
+	(12, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'JASKJODFSFJSD', 4),
+	(13, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'ksdjidfokfjsdklf', 4),
+	(14, 2, '123123123', 2.0, '123', 4),
+	(15, 2, '123', 5.0, 'Hola amigos', 4);
 
 -- Volcando estructura para tabla eathy.usuarios
 CREATE TABLE IF NOT EXISTS `usuarios` (
@@ -417,12 +428,12 @@ CREATE TABLE IF NOT EXISTS `usuarios-favoritos` (
   KEY `FK_usuarios-favoritos_recetas` (`receta-id`),
   CONSTRAINT `FK_usuarios-favoritos_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_usuarios-favoritos_usuarios` FOREIGN KEY (`usuario-id`) REFERENCES `usuarios` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.usuarios-favoritos: ~2 rows (aproximadamente)
 INSERT IGNORE INTO `usuarios-favoritos` (`id`, `usuario-id`, `receta-id`, `date-added`) VALUES
 	(17, 2, 3, '2026-12-09 03:14:15'),
-	(21, 2, 2, '2026-12-09 03:17:52');
+	(24, 2, 2, '2026-12-10 09:51:33');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
