@@ -392,7 +392,7 @@ button:disabled {
     --empty: #d3d3d3;   /* Inactive star color */
 
 
-    --star: ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 5 L79 95 L2 40 L98 40 L21 95 Z'/></svg>");
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M50 2 L61.8 38.2 L100 38.2 L69.1 61.8 L80.9 98 L50 75.6 L19.1 98 L30.9 61.8 L0 38.2 L38.2 38.2 Z'/%3E%3C/svg%3E");
 
     appearance: none;
     -webkit-appearance: none;
