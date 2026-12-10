@@ -145,7 +145,7 @@ unset($_SESSION['error']);
                 <label for="rating">Rate this item:</label><br>
                 <input id="rating" class="star-slider" name="rating" type="range" min="0.5" max="5" step="0.5"
                     value="5" style="--val: 5" oninput="this.style.setProperty('--val', this.value)">
-
+                <br>
                 <button type="submit">Enviar Formulario</button>
 
             </form>
