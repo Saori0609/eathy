@@ -22,7 +22,7 @@ unset($_SESSION['error']);
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	
+
 	<title>eathy</title>
 	<link rel="stylesheet" href="estilo_filtro.css">
 	<script src="filtro_script.js" defer></script>
@@ -59,9 +59,10 @@ unset($_SESSION['error']);
 	</nav>
 	<main class="main">
 		<h2>Filtro de ingredientes</h2>
-		<form method="post" action="search.php">
+
 		<div class="top bar">
 			<div class="search-container">
+				<form method="post" action="search.php">
 					<input type="text" placeholder="Search.." name="search">
 					<button type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
 							viewBox="0 0 24 24" fill="#b9b9b9">

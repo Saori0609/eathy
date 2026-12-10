@@ -364,6 +364,7 @@ button:disabled {
     font-size: 15px;
     font-family: sans-serif;
 }
+
 .formulario .nombre:focus,
 .formulario textarea:focus {
     outline: 3px solid #4c856450;
@@ -384,13 +385,18 @@ button:disabled {
     font-weight: bold;
 }
 
- .star-slider {
-    --size: 40px;       /* Size of each star */
-    --max: 5;           /* Total number of stars */
-    --val: 2.5;         /* Initial rating value */
-    --fill: #ffb300;    /* Active star color */
-    --empty: #d3d3d3;   /* Inactive star color */
-
+.star-slider {
+    --size: 40px;
+    /* Size of each star */
+    --max: 5;
+    /* Total number of stars */
+    --val: 2.5;
+    /* Initial rating value */
+    --fill: var(--verde-principal);
+    /* Active star color */
+    --empty: #4c856439;
+    /* Inactive star color */
+    /* fuckkk */
 
     --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M50 2 L61.8 38.2 L100 38.2 L69.1 61.8 L80.9 98 L50 75.6 L19.1 98 L30.9 61.8 L0 38.2 L38.2 38.2 Z'/%3E%3C/svg%3E");
     /*why dis thing not workingggg */
@@ -399,32 +405,30 @@ button:disabled {
     width: calc(var(--max) * var(--size));
     height: var(--size);
     cursor: pointer;
-    background: linear-gradient(
-      90deg,
-      var(--fill) calc(var(--val) / var(--max) * 100%),
-      var(--empty) 0
-    );
+    background: linear-gradient(90deg,
+            var(--fill) calc(var(--val) / var(--max) * 100%),
+            var(--empty) 0);
     -webkit-mask: var(--star) repeat-x left / var(--size) var(--size);
     mask: var(--star) repeat-x left / var(--size) var(--size);
-  }
+}
 
-  /* Hide the native slider thumb while keeping it draggable */
-  .star-slider::-webkit-slider-thumb {
+/* Hide the native slider thumb while keeping it draggable */
+.star-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 1px;
     height: var(--size);
     opacity: 20%;
-  }
+}
 
-  .star-slider::-moz-range-thumb {
+.star-slider::-moz-range-thumb {
     width: 1px;
     height: var(--size);
     opacity: 20%;
     border: 0;
-  }
+}
 
-  .comentarios{
-     background-color: #ffffff5b;
+.comentarios {
+    background-color: #ffffff5b;
     width: 90%;
     padding: 25px;
     margin-top: 25px;
@@ -433,8 +437,10 @@ button:disabled {
     gap: 8px;
     display: grid;
     grid-template-rows: auto auto auto auto 1fr;
-  }
+}
 
-.comentarios h3, p, span{
-  color: var(--texto);
+.comentarios h3,
+p,
+span {
+    color: var(--texto);
 }

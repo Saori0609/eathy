@@ -57,11 +57,11 @@ unset($_SESSION['error']);
                             autocomplete="current-password" required>
 
                     </div>
-                    <button type="submit" class="btn-login" name="crear" style="background: #BFDBC5; color: #3F4742;">
-                        Crear cuenta
-                    </button>
                     <button type="submit" class="btn-login" name="inicio">
                         Iniciar Sesión
+                    </button>
+                    <button type="submit" class="btn-login" name="crear" style="background: #BFDBC5; color: #3F4742;">
+                        Crear cuenta
                     </button>
                 </form>
 

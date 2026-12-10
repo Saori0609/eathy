@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 VALUES (?, ?, ?, ?, ?)");
 
     if (!empty($name) && !empty($comment) && !is_null($receta_id)) {
-        $stmt->bind_param("ssii", $name, $comment, $rating, $receta_id, $user_id);
+        $stmt->bind_param("ssiii", $name, $comment, $rating, $receta_id, $user_id);
         $stmt->execute();
         $_SESSION['error'] = "Tu reseña ha sido publicada.";
     } else {
