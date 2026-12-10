@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS `categoria` (
 ) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.categoria: ~9 rows (aproximadamente)
-INSERT IGNORE INTO `categoria` (`id`, `nombre`, `icon`) VALUES
+REPLACE INTO `categoria` (`id`, `nombre`, `icon`) VALUES
 	(11, 'Frutas', NULL),
 	(12, 'Verduras', NULL),
 	(13, 'Carnes', NULL),
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS `categoria-ingredientes` (
 ) ENGINE=InnoDB AUTO_INCREMENT=136 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.categoria-ingredientes: ~135 rows (aproximadamente)
-INSERT IGNORE INTO `categoria-ingredientes` (`id`, `categoria-id`, `ingrediente-id`) VALUES
+REPLACE INTO `categoria-ingredientes` (`id`, `categoria-id`, `ingrediente-id`) VALUES
 	(1, 11, 5),
 	(2, 11, 6),
 	(3, 11, 7),
@@ -192,7 +192,7 @@ CREATE TABLE IF NOT EXISTS `ingredientes` (
 ) ENGINE=InnoDB AUTO_INCREMENT=140 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.ingredientes: ~135 rows (aproximadamente)
-INSERT IGNORE INTO `ingredientes` (`id`, `nombre`) VALUES
+REPLACE INTO `ingredientes` (`id`, `nombre`) VALUES
 	(5, 'Manzana'),
 	(6, 'Platano'),
 	(7, 'Pera'),
@@ -339,15 +339,16 @@ CREATE TABLE IF NOT EXISTS `recetas` (
   `thumbnail` text NOT NULL DEFAULT '',
   `comment` text NOT NULL DEFAULT '',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Volcando datos para la tabla eathy.recetas: ~5 rows (aproximadamente)
-INSERT IGNORE INTO `recetas` (`id`, `title`, `author`, `rating`, `content`, `thumbnail`, `comment`) VALUES
-	(1, 'Receta 1', 'Eathy Devs', 5.0, 'Hola', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Placeholder'),
+-- Volcando datos para la tabla eathy.recetas: ~6 rows (aproximadamente)
+REPLACE INTO `recetas` (`id`, `title`, `author`, `rating`, `content`, `thumbnail`, `comment`) VALUES
+	(1, 'Receta 1', 'Eathy Devs', 5.0, 'Hola\r\nComo estan amigos', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Placeholder'),
 	(2, 'Receta 2', 'Eathy Devs', 2.0, 'Primero vamos a kjsdfjfkdsfdshfkjdshfkjhfjhfkjhfdkfjs lorem impsum', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Hola amiguitos, en esta receta vamos a hacer unos hot cakes de huevo de dinosaurio. Aqui les va mi super receta asi bien intenta '),
 	(3, 'Receta 3', 'Eathy Devs', 3.0, 'Hola', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Placeholder'),
 	(4, 'Quesadillas de pollo', 'Eathy Devs', 4.5, 'Rellena las tortillas con pollo y queso, y cocinalas hasta que el queso se derrita.', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Receta de ejemplo para busquedas por ingredientes.'),
-	(5, 'Ensalada de frutas', 'Eathy Devs', 4.7, 'Mezcla manzana y platano con yogur natural para una ensalada fresca.', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Receta de ejemplo para busquedas por ingredientes.');
+	(5, 'Ensalada de frutas', 'Eathy Devs', 4.7, 'Mezcla manzana y platano con yogur natural para una ensalada fresca.', 'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRl4RKdvC69ZHq6LWw0ZJ7AuvM3DZI9SIPbzICYntxK19tlsuR4', 'Receta de ejemplo para busquedas por ingredientes.'),
+	(12, 'Hola hola', 'Eathy Devs', 5.0, 'Pasa pasa', '', 'ksdjflsdjfldskfj');
 
 -- Volcando estructura para tabla eathy.recetas-ingredientes
 CREATE TABLE IF NOT EXISTS `recetas-ingredientes` (
@@ -359,16 +360,20 @@ CREATE TABLE IF NOT EXISTS `recetas-ingredientes` (
   KEY `FK_recetas-ingredientes_recetas` (`receta-id`),
   CONSTRAINT `FK_recetas-ingredientes_ingredientes` FOREIGN KEY (`ingrediente-id`) REFERENCES `ingredientes` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_recetas-ingredientes_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Volcando datos para la tabla eathy.recetas-ingredientes: ~6 rows (aproximadamente)
-INSERT IGNORE INTO `recetas-ingredientes` (`id`, `receta-id`, `ingrediente-id`) VALUES
+-- Volcando datos para la tabla eathy.recetas-ingredientes: ~10 rows (aproximadamente)
+REPLACE INTO `recetas-ingredientes` (`id`, `receta-id`, `ingrediente-id`) VALUES
 	(9, 4, 35),
 	(10, 4, 66),
 	(11, 4, 64),
 	(12, 5, 5),
 	(13, 5, 6),
-	(14, 5, 67);
+	(14, 5, 67),
+	(15, 12, 128),
+	(16, 12, 134),
+	(17, 12, 58),
+	(18, 12, 107);
 
 -- Volcando estructura para tabla eathy.recetas-reseñas
 CREATE TABLE IF NOT EXISTS `recetas-reseñas` (
@@ -383,10 +388,10 @@ CREATE TABLE IF NOT EXISTS `recetas-reseñas` (
   KEY `FK_recetas-reseñas_usuarios` (`usuario-id`),
   CONSTRAINT `FK_recetas-reseñas_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_recetas-reseñas_usuarios` FOREIGN KEY (`usuario-id`) REFERENCES `usuarios` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.recetas-reseñas: ~15 rows (aproximadamente)
-INSERT IGNORE INTO `recetas-reseñas` (`id`, `receta-id`, `contenido`, `rating`, `nombre`, `usuario-id`) VALUES
+REPLACE INTO `recetas-reseñas` (`id`, `receta-id`, `contenido`, `rating`, `nombre`, `usuario-id`) VALUES
 	(1, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Hola', 3),
 	(2, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Adios', 3),
 	(3, 3, 'Rese;a del usuario 3 en receta 3', 5.0, 'Hello', 3),
@@ -401,7 +406,8 @@ INSERT IGNORE INTO `recetas-reseñas` (`id`, `receta-id`, `contenido`, `rating`,
 	(12, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'JASKJODFSFJSD', 4),
 	(13, 2, 'Rese;a del usuario 2 en receta 2', 5.0, 'ksdjidfokfjsdklf', 4),
 	(14, 2, '123123123', 2.0, '123', 4),
-	(15, 2, '123', 5.0, 'Hola amigos', 4);
+	(15, 2, '123', 5.0, 'Hola amigos', 4),
+	(16, 5, 'pasa', 4.0, 'hola', 5);
 
 -- Volcando estructura para tabla eathy.usuarios
 CREATE TABLE IF NOT EXISTS `usuarios` (
@@ -409,13 +415,16 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
   `email` varchar(99) NOT NULL,
   `password` varchar(50) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Volcando datos para la tabla eathy.usuarios: ~3 rows (aproximadamente)
-INSERT IGNORE INTO `usuarios` (`id`, `email`, `password`) VALUES
+-- Volcando datos para la tabla eathy.usuarios: ~6 rows (aproximadamente)
+REPLACE INTO `usuarios` (`id`, `email`, `password`) VALUES
 	(2, 'admin@eathy.com', '123'),
 	(3, 'davidreyes@gmail.com', '1234567890'),
-	(4, 'vicencioavril@hotmail.com', '1234567890');
+	(4, 'vicencioavril@hotmail.com', '1234567890'),
+	(5, 'holaholapasapasa@gmail.com', '12345678'),
+	(6, 'torretorreavionavion@gmail.com', 'torretorreavionavion'),
+	(7, 'holaholapasapasa@gmail.codfvm', '12345678');
 
 -- Volcando estructura para tabla eathy.usuarios-favoritos
 CREATE TABLE IF NOT EXISTS `usuarios-favoritos` (
@@ -428,12 +437,13 @@ CREATE TABLE IF NOT EXISTS `usuarios-favoritos` (
   KEY `FK_usuarios-favoritos_recetas` (`receta-id`),
   CONSTRAINT `FK_usuarios-favoritos_recetas` FOREIGN KEY (`receta-id`) REFERENCES `recetas` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   CONSTRAINT `FK_usuarios-favoritos_usuarios` FOREIGN KEY (`usuario-id`) REFERENCES `usuarios` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Volcando datos para la tabla eathy.usuarios-favoritos: ~2 rows (aproximadamente)
-INSERT IGNORE INTO `usuarios-favoritos` (`id`, `usuario-id`, `receta-id`, `date-added`) VALUES
+REPLACE INTO `usuarios-favoritos` (`id`, `usuario-id`, `receta-id`, `date-added`) VALUES
 	(17, 2, 3, '2026-12-09 03:14:15'),
-	(24, 2, 2, '2026-12-10 09:51:33');
+	(24, 2, 2, '2026-12-10 09:51:33'),
+	(26, 2, 4, '2026-12-10 14:28:45');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
