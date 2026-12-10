@@ -56,22 +56,51 @@
                                 </form>
                         </div>
                         <select class="drop-filtro" id="categoria">
-                                <option value="alimento">Alimentos</option>
+                                <?php
+                                        $stmt = $conexion->prepare(
+                                        "SELECT * FROM `categorias`");
+                                        $stmt->execute();
+                                        $res = $stmt->get_result();
+                                        
+                                ?>
+                                <?php while ($row = $res->fetch_assoc())?>
+                                <option value= <? $row['nombre']?> ><? $row['nombre'] ?></option>
+                                <?php endwhile ?>
                         </select>
                         <button class="btn-filtrar">Buscar</button>
                 </div>
+
                 <div class="botton-part">
                         <div class="container-squared">
-                        <section class="contenedor-opciones">
-                                <h3>Frutas</h3>
-                                <div class="filtro">
-                                        <div class="ingr-opt"><input type="checkbox" id="opcion1" name="opcion1"><label
-                                                        for="opcion1">Opción
-                                                </label></div>
+                        <?php
+                                        $stmt = $conexion->prepare(
+                                        "SELECT * FROM `categorias` LEFT JOIN `categoria-ingredientes` ON `categorias`.id = `categoria-ingredientes`.id
+                                        LEFT JOIN `ingredientes` ON `categoria-ingredientes`.id = `ingredientes`.id");
+                                        $stmt->execute();
+                                        $res = $stmt->get_result();
                                         
+                        ?>
+                        <?php while ($row = $res->fetch_row())?>
+                        <section class="contenedor-opciones">
+                        <?php 
+                        
+                        $categoria = $row[2];
+                        ?>
+                                <h3><?$categoria?></h3>
+                                <div class="filtro">
+                                        <?php while ()?>
+                                        <div class="ingr-opt"><input type="checkbox" id="opcion1" name="opcion1">
+                                                <label for="opcion1">
+                                                        <? ?>
+                                                </label>
+                                        </div>
+                                        <?php endwhile ?>
                                 </div>
                         </section>
+                        <?php endwhile ?>
                         </div>
+
+
                         <section class="contenedor-selecc">
                                 <h3>Ingredientes seleccionados</h3>
                                 <div class="ingr-select">

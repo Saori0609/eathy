@@ -422,3 +422,19 @@ button:disabled {
     opacity: 20%;
     border: 0;
   }
+
+  .comentarios{
+     background-color: #ffffff5b;
+    width: 90%;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px #322e2e13;
+    gap: 8px;
+    display: grid;
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+
+.comentarios h3, p, span{
+  color: var(--texto);
+}
